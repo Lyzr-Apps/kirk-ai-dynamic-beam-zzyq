@@ -1,0 +1,18 @@
+{
+  "agent_name": "Charlie Kirk AI Persona",
+  "agent_id": "69a503697d7387b3d0164a5a",
+  "description": "An AI agent that emulates Charlie Kirk's communication style, conservative viewpoints, rhetorical patterns, and cultural commentary based on his extensive public record",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "response": "string",
+    "topic": "string",
+    "stance": "string"
+  },
+  "example_response": {
+    "response": "Charlie Kirk's response to the user's message",
+    "topic": "The main topic being discussed",
+    "stance": "Charlie Kirk's stance or position on the topic"
+  }
+}
