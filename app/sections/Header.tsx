@@ -4,7 +4,7 @@ import React from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Switch } from '@/components/ui/switch'
 import { Label } from '@/components/ui/label'
-import { FaFlag, FaStar } from 'react-icons/fa'
+import { FaFlag, FaStar, FaDatabase, FaBrain, FaGlobe } from 'react-icons/fa'
 
 interface HeaderProps {
   sampleMode: boolean
@@ -35,6 +35,18 @@ export default function Header({ sampleMode, onSampleModeChange }: HeaderProps) 
         <div className="flex items-center gap-4">
           <Badge variant="outline" className="border-[#c41e3a]/40 text-[#c41e3a] bg-[#c41e3a]/10 text-xs font-medium hidden sm:inline-flex">
             TPUSA
+          </Badge>
+          <Badge variant="outline" className="border-[#4ade80]/40 text-[#4ade80] bg-[#4ade80]/10 text-[10px] font-medium hidden sm:inline-flex gap-1">
+            <FaDatabase className="w-2.5 h-2.5" />
+            Knowledge Base
+          </Badge>
+          <Badge variant="outline" className="border-[#818cf8]/40 text-[#818cf8] bg-[#818cf8]/10 text-[10px] font-medium hidden sm:inline-flex gap-1">
+            <FaBrain className="w-2.5 h-2.5" />
+            o4-mini
+          </Badge>
+          <Badge variant="outline" className="border-[#38bdf8]/40 text-[#38bdf8] bg-[#38bdf8]/10 text-[10px] font-medium hidden sm:inline-flex gap-1">
+            <FaGlobe className="w-2.5 h-2.5" />
+            Web Access
           </Badge>
           <div className="flex items-center gap-2">
             <Switch

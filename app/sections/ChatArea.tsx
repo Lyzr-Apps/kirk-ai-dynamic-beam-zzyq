@@ -1,9 +1,9 @@
 'use client'
 
-import React from 'react'
+import React, { useState } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { ScrollArea } from '@/components/ui/scroll-area'
-import { FaUser, FaComments } from 'react-icons/fa'
+import { FaUser, FaComments, FaBookOpen, FaChevronDown, FaChevronUp, FaDatabase } from 'react-icons/fa'
 import { Loader2 } from 'lucide-react'
 
 interface ChatMessage {
@@ -12,6 +12,7 @@ interface ChatMessage {
   content: string
   topic?: string
   stance?: string
+  sources?: string
   timestamp: string
   isError?: boolean
 }
@@ -64,7 +65,7 @@ function EmptyState({ suggestedTopics, onSuggestionClick }: { suggestedTopics: s
         Start a Conversation
       </h2>
       <p className="text-[#8ba3c7] text-sm text-center max-w-md mb-8">
-        Ask about conservative politics, American values, campus free speech, the economy, and more. Get responses in Charlie Kirk's signature commentary style.
+        Ask about conservative politics, American values, campus free speech, the economy, and more. Responses are grounded in Charlie Kirk's actual speeches, books, and documented positions via a trained knowledge base.
       </p>
       <div className="w-full max-w-lg space-y-2">
         <p className="text-xs font-medium text-[#5b7a9d] uppercase tracking-wider mb-3 text-center">
@@ -103,6 +104,8 @@ function UserMessage({ message }: { message: ChatMessage }) {
 }
 
 function AssistantMessage({ message }: { message: ChatMessage }) {
+  const [showSources, setShowSources] = useState(false)
+
   return (
     <div className="flex justify-start mb-4">
       <div className="flex items-start gap-3 max-w-[80%]">
@@ -115,6 +118,10 @@ function AssistantMessage({ message }: { message: ChatMessage }) {
               <Badge variant="outline" className="border-[#fbbf24]/40 text-[#fbbf24] bg-[#fbbf24]/10 text-[10px] font-medium">
                 {message.topic}
               </Badge>
+              <Badge variant="outline" className="border-[#4ade80]/30 text-[#4ade80] bg-[#4ade80]/10 text-[9px]">
+                <FaDatabase className="w-2 h-2 mr-1 inline" />
+                KB-Grounded
+              </Badge>
             </div>
           )}
           <div className="px-4 py-3">
@@ -123,15 +130,34 @@ function AssistantMessage({ message }: { message: ChatMessage }) {
             </div>
           </div>
           {message.stance && !message.isError && (
-            <div className="px-4 pb-3 pt-0 flex items-center justify-between border-t border-[#1e3a5f]/60 mt-1 pt-2">
-              <div className="flex items-center gap-1.5">
-                <span className="text-[10px] text-[#5b7a9d] uppercase tracking-wider">Stance:</span>
-                <span className="text-[11px] text-[#8ba3c7] font-medium">{message.stance}</span>
+            <div className="px-4 pb-2 pt-0 border-t border-[#1e3a5f]/60 mt-1 pt-2">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[10px] text-[#5b7a9d] uppercase tracking-wider">Stance:</span>
+                  <span className="text-[11px] text-[#8ba3c7] font-medium">{message.stance}</span>
+                </div>
+                <p className="text-[10px] text-[#4a6a8f]">{message.timestamp}</p>
               </div>
-              <p className="text-[10px] text-[#4a6a8f]">{message.timestamp}</p>
             </div>
           )}
-          {(!message.stance || message.isError) && (
+          {message.sources && !message.isError && (
+            <div className="px-4 pb-3">
+              <button
+                onClick={() => setShowSources(!showSources)}
+                className="flex items-center gap-1.5 text-[10px] text-[#5b7a9d] hover:text-[#8ba3c7] transition-colors"
+              >
+                <FaBookOpen className="w-2.5 h-2.5" />
+                <span className="uppercase tracking-wider font-medium">Sources</span>
+                {showSources ? <FaChevronUp className="w-2 h-2" /> : <FaChevronDown className="w-2 h-2" />}
+              </button>
+              {showSources && (
+                <div className="mt-1.5 px-3 py-2 bg-[#0d1829] rounded-lg border border-[#1e3a5f]/40">
+                  <p className="text-[11px] text-[#6b8db5] leading-relaxed">{message.sources}</p>
+                </div>
+              )}
+            </div>
+          )}
+          {(!message.stance || message.isError) && !message.sources && (
             <div className="px-4 pb-2.5">
               <p className="text-[10px] text-[#4a6a8f]">{message.timestamp}</p>
             </div>

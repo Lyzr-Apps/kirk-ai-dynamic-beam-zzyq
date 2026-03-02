@@ -1,12 +1,12 @@
 {
   "agents": [
     {
-      "agent_id": "69a503697d7387b3d0164a5a",
+      "agent_id": "69a524cc22f1121a097a442e",
       "node_id": "charlie_kirk_agent",
       "name": "Charlie Kirk AI Persona",
-      "description": "An AI agent that emulates Charlie Kirk's communication style, conservative viewpoints, rhetorical patterns, and cultural commentary based on his extensive public record",
+      "description": "An AI agent that emulates Charlie Kirk's communication style, conservative viewpoints, rhetorical patterns, and cultural commentary. Trained on his speeches, books, interviews, Turning Point USA content, and documented positions.",
       "agent_type": "json",
-      "model": "openai/gpt-4.1",
+      "model": "openai/o4-mini",
       "provider": "openai",
       "temperature": 0.7,
       "top_p": 0.9,
@@ -15,11 +15,14 @@
       "has_image_output": false,
       "has_voice": false,
       "has_file_output": false,
-      "has_knowledge_base": false,
+      "has_knowledge_base": true,
+      "rag_id": "69a52498f572c99c0ffc056f",
+      "rag_name": "charliekirkknowledgebaseweee",
       "response_schema": {
         "response": "string",
         "topic": "string",
-        "stance": "string"
+        "stance": "string",
+        "sources": "string"
       },
       "response_format": {
         "type": "json_schema",
@@ -31,7 +34,7 @@
             "properties": {
               "response": {
                 "type": "string",
-                "description": "Charlie Kirk's response to the user's message"
+                "description": "Charlie Kirk's response to the user's message, grounded in his actual speeches, books, and documented positions"
               },
               "topic": {
                 "type": "string",
@@ -40,15 +43,19 @@
               "stance": {
                 "type": "string",
                 "description": "Charlie Kirk's stance or position on the topic"
+              },
+              "sources": {
+                "type": "string",
+                "description": "References to specific speeches, books, or quotes from the knowledge base that informed this response"
               }
             },
-            "required": ["response", "topic", "stance"],
+            "required": ["response", "topic", "stance", "sources"],
             "additionalProperties": false
           }
         }
       }
     }
   ],
-  "rag_ids": [],
+  "rag_ids": ["69a52498f572c99c0ffc056f"],
   "schedules": []
 }

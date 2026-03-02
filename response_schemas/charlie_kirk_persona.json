@@ -1,19 +1,23 @@
 {
   "agent_name": "Charlie Kirk AI Persona",
-  "agent_id": "69a503697d7387b3d0164a5a",
-  "description": "An AI agent that emulates Charlie Kirk's communication style, conservative viewpoints, rhetorical patterns, and cultural commentary based on his extensive public record",
+  "agent_id": "69a524cc22f1121a097a442e",
+  "description": "An AI agent that emulates Charlie Kirk's communication style, conservative viewpoints, rhetorical patterns, and cultural commentary. Trained on his speeches, books, interviews, Turning Point USA content, and documented positions.",
   "agent_type": "json",
   "accessor": "result.response.result",
   "has_module_outputs": false,
+  "has_knowledge_base": true,
+  "rag_id": "69a52498f572c99c0ffc056f",
   "response_schema": {
     "response": "string",
     "topic": "string",
-    "stance": "string"
+    "stance": "string",
+    "sources": "string"
   },
   "example_response": {
-    "response": "Charlie Kirk's response to the user's message",
+    "response": "Charlie Kirk's response grounded in his actual speeches, books, and positions",
     "topic": "The main topic being discussed",
-    "stance": "Charlie Kirk's stance or position on the topic"
+    "stance": "Charlie Kirk's stance or position on the topic",
+    "sources": "References to specific speeches, books, or quotes from the knowledge base"
   },
   "response_format": {
     "type": "json_schema",
@@ -25,7 +29,7 @@
         "properties": {
           "response": {
             "type": "string",
-            "description": "Charlie Kirk's response to the user's message"
+            "description": "Charlie Kirk's response to the user's message, grounded in his actual speeches, books, and documented positions"
           },
           "topic": {
             "type": "string",
@@ -34,9 +38,13 @@
           "stance": {
             "type": "string",
             "description": "Charlie Kirk's stance or position on the topic"
+          },
+          "sources": {
+            "type": "string",
+            "description": "References to specific speeches, books, or quotes from the knowledge base that informed this response"
           }
         },
-        "required": ["response", "topic", "stance"],
+        "required": ["response", "topic", "stance", "sources"],
         "additionalProperties": false
       }
     }

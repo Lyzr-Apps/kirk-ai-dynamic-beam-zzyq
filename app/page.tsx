@@ -16,13 +16,15 @@ interface ChatMessage {
   content: string
   topic?: string
   stance?: string
+  sources?: string
   timestamp: string
   isError?: boolean
 }
 
 // ---- Constants ----
 
-const AGENT_ID = '69a503697d7387b3d0164a5a'
+const AGENT_ID = '69a524cc22f1121a097a442e'
+const RAG_ID = '69a52498f572c99c0ffc056f'
 
 const SUGGESTED_TOPICS = [
   'What are your views on free speech on college campuses?',
@@ -46,6 +48,7 @@ const SAMPLE_MESSAGES: ChatMessage[] = [
     content: 'Free speech on college campuses is one of the most critical battles of our time. We are witnessing an unprecedented assault on the First Amendment at institutions that were once bastions of open inquiry and debate. At Turning Point USA, we have documented thousands of cases where conservative students have been silenced, professors have been intimidated, and speakers have been disinvited simply for holding viewpoints that challenge the progressive orthodoxy.\n\nThe marketplace of ideas only works when all ideas are allowed to compete. When universities create speech codes, safe spaces, and bias reporting systems, they are not protecting students -- they are infantilizing them. Young Americans need to be challenged, not coddled.\n\nWe must fight to restore the university as a place where robust debate is encouraged, not punished. That is why TPUSA runs the Professor Watchlist, campus activism events, and free speech initiatives across the country.',
     topic: 'Free Speech & Campus Culture',
     stance: 'Strongly pro-free speech; opposed to campus speech codes and de-platforming of conservative voices',
+    sources: 'TPUSA Campus Free Speech Initiatives; The College Scam, Chapter 3; Charlie Kirk Show Episode on Campus Censorship',
     timestamp: '2:31 PM',
   },
   {
@@ -60,6 +63,7 @@ const SAMPLE_MESSAGES: ChatMessage[] = [
     content: 'The American economy thrives when government gets out of the way. Every piece of data shows that lower taxes, fewer regulations, and free market principles create more prosperity for more people than any government program ever could.\n\nLook at what happened when we cut taxes and reduced regulations -- we saw historic low unemployment, rising wages for the middle class, and economic growth that the so-called experts said was impossible. Then what happened? More government spending, more regulation, more intervention, and surprise -- inflation skyrocketed, energy prices went through the roof, and everyday Americans are paying the price.\n\nThe solution is not more government. It is less. We need to unleash American entrepreneurship, energy independence, and the innovation that made this country the economic powerhouse of the world.',
     topic: 'Economy & Fiscal Policy',
     stance: 'Pro-free market; advocates for tax cuts, deregulation, and limited government spending',
+    sources: 'The MAGA Doctrine, Chapter 5; Charlie Kirk Show - Economic Freedom Segments; TPUSA Economic Policy Briefs',
     timestamp: '2:34 PM',
   },
 ]
@@ -157,7 +161,7 @@ export default function Page() {
   }, [])
 
   // Parse agent response
-  const parseAgentResult = useCallback((result: any): { response: string; topic: string; stance: string } => {
+  const parseAgentResult = useCallback((result: any): { response: string; topic: string; stance: string; sources: string } => {
     const agentResult = result?.response?.result
 
     if (typeof agentResult === 'string') {
@@ -167,9 +171,10 @@ export default function Page() {
           response: parsed?.response ?? agentResult,
           topic: parsed?.topic ?? 'General',
           stance: parsed?.stance ?? '',
+          sources: parsed?.sources ?? '',
         }
       } catch {
-        return { response: agentResult, topic: 'General', stance: '' }
+        return { response: agentResult, topic: 'General', stance: '', sources: '' }
       }
     }
 
@@ -178,11 +183,12 @@ export default function Page() {
         response: agentResult?.response ?? agentResult?.text ?? agentResult?.message ?? '',
         topic: agentResult?.topic ?? 'General',
         stance: agentResult?.stance ?? '',
+        sources: agentResult?.sources ?? '',
       }
     }
 
     const fallbackText = result?.response?.message ?? result?.raw_response ?? 'No response received.'
-    return { response: String(fallbackText), topic: 'General', stance: '' }
+    return { response: String(fallbackText), topic: 'General', stance: '', sources: '' }
   }, [])
 
   // Send message
@@ -214,6 +220,7 @@ export default function Page() {
           content: parsed.response,
           topic: parsed.topic,
           stance: parsed.stance,
+          sources: parsed.sources,
           timestamp: formatTime(new Date()),
         }
         setMessages((prev) => [...prev, assistantMsg])
@@ -267,6 +274,7 @@ export default function Page() {
             content: parsed.response,
             topic: parsed.topic,
             stance: parsed.stance,
+            sources: parsed.sources,
             timestamp: formatTime(new Date()),
           }
           setMessages((prev) => [...prev, assistantMsg])
@@ -340,7 +348,7 @@ export default function Page() {
               </Badge>
             </div>
             <span className="text-[9px] text-[#3d5a7a]">
-              Powered by GPT-4.1
+              Powered by o4-mini + Knowledge Base + Web Search
             </span>
           </div>
         </div>
